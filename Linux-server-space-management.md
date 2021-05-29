@@ -3,8 +3,10 @@ See how much space the journal (`/var/log/journal` folder) is taking:
 ```
 sudo journalctl --disk-usage
 ```
+
 If too much, shrink journal by following these instructions: [https://unix.stackexchange.com/a/130802](https://unix.stackexchange.com/a/130802) or run the following command:
-````
+
+```
 sudo journalctl --vacuum-size=64MB
 ```
 
