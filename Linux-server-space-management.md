@@ -1,4 +1,13 @@
-### Managing space
+### See where space is taken
+sudo du --max-depth=2 --human-readable / | sort --human-numeric-sort
+
+### Use NCDU, visual GUI
+```
+sudo apt-get install ncdu
+sudo ncdu /
+```
+
+### The journal
 See how much space the journal (`/var/log/journal` folder) is taking:
 ```
 sudo journalctl --disk-usage
