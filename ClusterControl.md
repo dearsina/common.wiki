@@ -22,3 +22,6 @@ sudo service mysql restart
 ```
 [DOMAIN HERE]/clustercontrol/
 ```
+
+### Uninstall
+If you want to uninstall ClusterControl then run `install-cc --uninstall`.
