@@ -7,8 +7,10 @@ sudo S9S_CMON_PASSWORD=l7kmNs8b S9S_ROOT_PASSWORD=ImkL2cwf ./install-cc
 ```
 
 ### Set up passwordless SSH to mySQL
+```
 ssh-keygen -t rsa
 ssh-copy-id -i ~/.ssh/id_rsa [IP ADDRESS HERE]
+```
 
 ### Change the bind-address in the /etc/mysql/my.cnf file and restart mySQL:
 ```
