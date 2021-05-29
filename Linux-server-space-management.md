@@ -1,5 +1,7 @@
 ### See where space is taken
+```
 sudo du --max-depth=2 --human-readable / | sort --human-numeric-sort
+```
 
 ### Use NCDU, visual GUI
 ```
