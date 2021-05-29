@@ -19,4 +19,6 @@ sudo service mysql restart
 ```
 
 ### Go to and follow instructions to set up a cluster
+```
 [DOMAIN HERE]/clustercontrol/
+```
