@@ -32,6 +32,7 @@ cd /usr/src/
 sudo wget http://pecl.php.net/get/imagick-3.4.4.tgz
 sudo tar -xvzf imagick-3.4.4.tgz
 cd imagick-3.4.4/
+sudo apt install php7.4-dev 
 sudo phpize
 sudo ./configure
 sudo make
