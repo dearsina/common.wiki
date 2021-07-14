@@ -1,4 +1,4 @@
-Find the right php.ini
+Find `php.ini` for CLI. The other php.ini files will be around there. Each need to be configured separately.
 ```
 php -i | grep 'php.ini'
 ```
