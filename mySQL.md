@@ -21,3 +21,13 @@ sudo mysql_secure_installation
 * Disallow root login remotely? [Y/n]: Y
 * Remove test database and access to it? [Y/n]:  Y
 * Reload privilege tables now? [Y/n]:  Y
+
+### Create `app` DB and `app` user with password
+```
+sudo mysql -u root -p
+create database `app`;
+create user 'app'@'localhost' identified by '[ENTER PASSWORD HERE]';
+grant all privileges on app.* to 'app'@'localhost';
+flush privileges;
+exit;
+```
