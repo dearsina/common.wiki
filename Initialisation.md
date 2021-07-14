@@ -1,8 +1,15 @@
+### Update
 ```
-apt -y update
-apt -y upgrade
+sudo apt -y update
+sudo apt -y upgrade
 sudo add-apt-repository universe
+```
+### Install LAMP
+```
 apt -y install apache2 mysql-server software-properties-common certbot python3-certbot-dns-linode
+```
+### Set up the firewall
+```
 sudo ufw allow OpenSSH
 sudo ufw allow in "Apache Full"
 sudo a2enmod proxy
