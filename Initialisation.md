@@ -21,4 +21,6 @@ sudo a2enmod rewrite
 sudo a2enmod ssl
 ```
 ### Install everything else
+Follow the below pages to install the different components
+* [SSL](https://github.com/dearsina/common/wiki/SSL-with-Certbot)
 * [mySQL](https://github.com/dearsina/common/wiki/mySQL)
