@@ -78,3 +78,7 @@ Set the following value in the `/etc/mysql/my.cnf` file:
 ```
 innodb_force_recovery = 1
 ```
+## Find any corrupted tables
+```
+sudo mysqlcheck -u root -p --all-databases
+```
