@@ -23,6 +23,7 @@ sudo mysql_secure_installation
 * Reload privilege tables now? [Y/n]:  Y
 
 ### Create `app` DB and `app` user with password
+Create a strong password [here](https://passwordsgenerator.net/).
 ```
 sudo mysql -u root -p
 create database `app`;
