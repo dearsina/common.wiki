@@ -1,0 +1,23 @@
+## Initialise
+Change user access for root
+```
+sudo mysql -u root -p
+UPDATE mysql.user SET plugin='mysql_native_password' WHERE User='root';
+FLUSH PRIVILEGES;
+exit;
+sudo service mysql restart
+```
+### Harden mySQL
+```
+sudo mysql_secure_installation
+```
+
+### Answer the following:
+* Would you like to setup VALIDATE PASSWORD plugin? [Y/n]: n
+* Set root password? [Y/n]: Y
+* New password: [Enter root password]
+* Re-enter new password: [Repeat root password]
+* Remove anonymous users? [Y/n]: Y
+* Disallow root login remotely? [Y/n]: Y
+* Remove test database and access to it? [Y/n]:  Y
+* Reload privilege tables now? [Y/n]:  Y
