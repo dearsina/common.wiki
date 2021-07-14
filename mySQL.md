@@ -48,3 +48,8 @@ sudo mysql -u root -p
 SET GLOBAL log_bin_trust_function_creators = 1;
 exit;
 ```
+
+## Find mySQL error log locations
+```
+sudo mysql -u root -p -se "SHOW VARIABLES" | grep -e log_error -e general_log -e slow_query_log
+```
