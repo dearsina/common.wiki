@@ -40,7 +40,7 @@ Add the following line to inside the `<VirtualHost>` tag in `/etc/apache2/sites-
 AllowEncodedSlashes NoDecode
 ```
 ## Enable auto-renew
-Enable auto-renew so that the SSL certificate never expires. First, ppen the crontab as root.
+Enable auto-renew so that the SSL certificate never expires. First, open the crontab as root.
 ```
 export EDITOR=nano && sudo crontab -e
 ```
