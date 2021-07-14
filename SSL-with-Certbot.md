@@ -14,14 +14,14 @@ sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode
 ```
 ## Update Apache configuration files
 ### `000-default.conf`
-Add the following to `000-default.conf`, it will rewrite all non SSL traffic to `https://`
+Add the following to `/etc/apache2/sites-enabled/000-default.conf`, it will rewrite all non SSL traffic to `https://`
 ```
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^(.*)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,NE,R=301]
 ```
 ### `000-default-le-ssl.conf`
-Add the following to `000-default-le-ssl.conf`
+Add the following to `/etc/apache2/sites-enabled/000-default-le-ssl.conf`
 ```
 	<Directory /var/www/html/>
 		Options FollowSymLinks
