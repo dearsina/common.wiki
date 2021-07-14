@@ -32,6 +32,15 @@ grant all privileges on app.* to 'app'@'localhost';
 flush privileges;
 exit;
 ```
+### Re-install mySQL
+In case you get stuck
+```
+sudo apt-get purge mysql-*
+sudo rm -rf /etc/mysql /var/lib/mysql
+sudo apt-get autoremove -y
+sudo apt-get autoclean -y
+sudo apt install mysql-server -y
+```
 ## Create additional databases, give `app` user access
 ```
 sudo mysql -u root -p
@@ -39,15 +48,6 @@ create database `[ENTER DB NAME HERE]`;
 grant all privileges on [ENTER DB NAME HERE].* to 'app'@'localhost';
 flush privileges;
 exit;
-```
-## Re-install mySQL
-In case you get stuck
-```
-sudo apt-get purge mysql-*
-sudo rm -rf /etc/mysql /var/lib/mysql
-sudo apt-get autoremove
-sudo apt-get autoclean
-sudo apt install mysql-server
 ```
 ## Allow for user app to create functions
 ```
