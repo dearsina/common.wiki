@@ -9,18 +9,18 @@ sudo S9S_CMON_PASSWORD=l7kmNs8b S9S_ROOT_PASSWORD=ImkL2cwf ./install-cc
 ### Set up passwordless SSH to mySQL
 ```
 ssh-keygen -t rsa
-ssh-copy-id -i ~/.ssh/id_rsa [IP ADDRESS HERE]
+ssh-copy-id -i ~/.ssh/id_rsa [DOMAIN IP ADDRESS HERE]
 ```
 
 ### Change the bind-address in the /etc/mysql/my.cnf file and restart mySQL:
 ```
-bind-address		= 127.0.0.1,[IP ADDRESS HERE]
+bind-address		= 127.0.0.1,[DOMAIN IP ADDRESS HERE]
 sudo service mysql restart
 ```
 
 ### Go to and follow instructions to set up a cluster
 ```
-[DOMAIN HERE]/clustercontrol/
+[DOMAIN URL HERE]/clustercontrol/
 ```
 
 ### Uninstall
