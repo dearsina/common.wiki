@@ -41,3 +41,10 @@ grant all privileges on [ENTER DB NAME HERE].* to 'app'@'localhost';
 flush privileges;
 exit;
 ```
+
+## Allow for user app to create functions
+```
+sudo mysql -u root -p
+SET GLOBAL log_bin_trust_function_creators = 1;
+exit;
+```
