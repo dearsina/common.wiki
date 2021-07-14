@@ -12,7 +12,15 @@ sudo apt-get -y install certbot python3-certbot-dns-linode
 ```
 sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 ```
-### Update Apache configuration files
+## Update Apache configuration files
+### `000-default.conf`
+Add the following to `000-default.conf`, it will rewrite all non SSL traffic to `https://`
+```
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(.*)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,NE,R=301]
+```
+### `000-default-le-ssl.conf`
 Add the following to `000-default-le-ssl.conf`
 ```
 	<Directory /var/www/html/>
@@ -25,7 +33,9 @@ Add the following line to inside the `<VirtualHost>` tag in `000-default-le-ssl.
 ```
 AllowEncodedSlashes NoDecode
 ```
-Remember to restart apache when done!
+
+
+## Restart Apache
 ```
 sudo systemctl restart apache2
 ```
