@@ -25,3 +25,7 @@ Add the following line to inside the `<VirtualHost>` tag in `000-default-le-ssl.
 ```
 AllowEncodedSlashes NoDecode
 ```
+Remember to restart apache when done!
+```
+sudo systemctl restart apache2
+```
