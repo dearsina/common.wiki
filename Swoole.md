@@ -1,4 +1,4 @@
-### Install
+## Install
 Install Swoole.
 ```
 sudo pecl install swoole
@@ -30,3 +30,13 @@ EOF"
 sudo phpenmod -s cli swoole
 php -m | grep swoole
 ```
+## Ensure WebSockets Server is always on
+Open the crontab:
+```
+export EDITOR=nano && sudo crontab -e
+```
+Enter the following line on a new line in the crontab
+```
+* * * * * php -r 'require "/var/www/html/app/settings.php";$instance = new \App\Common\CronJob\CronJob();$instance->runScheduled();'  1>> /var/log/cron_jobs.log 2>&1
+```
+Save and exit (`Ctrl + X`).
