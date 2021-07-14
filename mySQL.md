@@ -72,3 +72,9 @@ And to turn off
 set global general_log = 'OFF';
 set global slow_query_log = 'OFF';
 ```
+
+## If database corrupts or doesn't start
+Set the following value in the `/etc/mysql/my.cnf` file:
+```
+innodb_force_recovery = 1
+```
