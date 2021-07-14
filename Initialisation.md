@@ -20,3 +20,5 @@ sudo ufw enable
 sudo a2enmod rewrite
 sudo a2enmod ssl
 ```
+### Install everything else
+* [mySQL](https://github.com/dearsina/common/wiki/mySQL)
