@@ -20,16 +20,13 @@ php -m | grep swoole
 ```
 Some Linux distributions like Debian or Ubuntu use the PHP `mods-available` to load PHP extensions, in this case you can use `phpenmod` to enable Swoole. Follow the commands below to get Swoole enabled on PHP 7.4.
 
-First, create a Swoole extension PHP ini file, letting PHP know which modules to load
+First, create a Swoole extension PHP ini file, letting PHP know which modules to load, then enable the Swoole PHP extension only on CLI mode, and check if the Swoole extension has been enabled:
 ```
 sudo bash -c "cat > /etc/php/7.4/mods-available/swoole.ini << EOF
 ; Configuration for Swoole
 ; priority=25
 extension=swoole
 EOF"
-```
-Then, enable the Swoole PHP extension only on CLI mode, and check if the Swoole extension has been enabled
-```
 sudo phpenmod -s cli swoole
 php -m | grep swoole
 ```
