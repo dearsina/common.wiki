@@ -20,7 +20,3 @@ sudo ufw enable
 sudo a2enmod rewrite
 sudo a2enmod ssl
 ```
-### Install SSL certificates
-```
-certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
-```
