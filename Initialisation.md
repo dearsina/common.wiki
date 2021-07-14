@@ -6,7 +6,7 @@ sudo add-apt-repository universe
 ```
 ### Install LAMP
 ```
-apt -y install apache2 mysql-server software-properties-common certbot python3-certbot-dns-linode
+sudo apt -y install apache2 mysql-server software-properties-common certbot python3-certbot-dns-linode
 ```
 ### Set up the firewall
 ```
