@@ -34,22 +34,22 @@ Add the following line to inside the `<VirtualHost>` tag in `000-default-le-ssl.
 AllowEncodedSlashes NoDecode
 ```
 ## Enable auto-renew
-Open the crontab as root
+Enable auto-renew so that the SSL certificate never expires. First, ppen the crontab as root.
 ```
 export EDITOR=nano && sudo crontab -e
 ```
-Add the following line to the crontab
+Then add the following line to the crontab
 ```
 30 3 * * 0 PATH=/usr/local/bin:/bin && cd /etc/letsencrypt/ && date >> /var/log/certbot-renew.cronlog && certbot renew >> /var/log/certbot-renew.cronlog 2>&1 && /etc/init.d/apache2 restart >> /var/log/certbot-renew.cronlog 2>&1
 ```
 Explanation
 ```
-30 3 * * 0		                                                	# At 03:30 on Sunday
-PATH=/usr/local/bin:/bin                                        	# Set the PATH variable, as it's not set when running a cron job
-cd /etc/letsencrypt/                                            	# Go the relevant folder
+30 3 * * 0		                                            # At 03:30 on Sunday
+PATH=/usr/local/bin:/bin                                            # Set the PATH variable, as it's not set when running a cron job
+cd /etc/letsencrypt/                                                # Go the relevant folder
 date >> /var/log/certbot-renew.cronlog                              # Store the date in the log
 certbot renew >> /var/log/certbot-renew.cronlog 2>&1                # Renew the SSL certificate, log everything
-/etc/init.d/apache2 restart >> /var/log/certbot-renew.cronlog 2>&1	# Restart apache, log everything
+/etc/init.d/apache2 restart >> /var/log/certbot-renew.cronlog 2>&1  # Restart apache, log everything
 ```
 ## Restart Apache
 ```
