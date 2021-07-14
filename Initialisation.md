@@ -8,7 +8,7 @@ sudo add-apt-repository universe
 ```
 sudo apt -y install apache2 mysql-server software-properties-common certbot python3-certbot-dns-linode
 ```
-### Set up the firewall, turn on SSL
+### Set up the firewall, turn on SSL, open a WebSockets port 4043
 ```
 sudo ufw allow OpenSSH
 sudo ufw allow in "Apache Full"
