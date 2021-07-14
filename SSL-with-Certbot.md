@@ -21,7 +21,7 @@ Add the following to `000-default-le-ssl.conf`
 		Require all granted
 	</Directory>
 ```
-Add the following line to inside the `<VirtualHost>` tag in `000-default-le-ssl.conf`. This will cause Apache to allow URLs with %2F and %5C in them, instead of throwing a 404.
+Add the following line to inside the `<VirtualHost>` tag in `000-default-le-ssl.conf` to [enable AllowEncodedSlashes](https://serverfault.com/a/1030051/527677). This will cause Apache to allow URLs with `%2F` and `%5C` in them, instead of throwing a 404.
 ```
 AllowEncodedSlashes NoDecode
 ```
