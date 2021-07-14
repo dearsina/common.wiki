@@ -32,3 +32,12 @@ grant all privileges on app.* to 'app'@'localhost';
 flush privileges;
 exit;
 ```
+
+## Create additional databases, give `app` user access
+```
+sudo mysql -u root -p
+create database `[ENTER DB NAME HERE]`;
+grant all privileges on [ENTER DB NAME HERE].* to 'app'@'localhost';
+flush privileges;
+exit;
+```
