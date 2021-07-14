@@ -53,3 +53,15 @@ exit;
 ```
 sudo mysql -u root -p -se "SHOW VARIABLES" | grep -e log_error -e general_log -e slow_query_log
 ```
+
+## Log every single query
+Not a great idea as it will take up a lot of space.
+```
+set global general_log = 'ON';
+set global slow_query_log = 'ON';
+```
+And to turn off
+```
+set global general_log = 'OFF';
+set global slow_query_log = 'OFF';
+```
