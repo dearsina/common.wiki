@@ -22,7 +22,7 @@ Some Linux distributions like Debian or Ubuntu use the PHP `mods-available` to l
 
 First, create a Swoole extension PHP ini file, letting PHP know which modules to load
 ```
-sudo bash -c "cat > /etc/php/<PHP_VERSION>/mods-available/swoole.ini << EOF
+sudo bash -c "cat > /etc/php/7.4/mods-available/swoole.ini << EOF
 ; Configuration for Swoole
 ; priority=25
 extension=swoole
