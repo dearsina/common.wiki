@@ -83,7 +83,7 @@ innodb_force_recovery = 1
 sudo mysqlcheck -u root -p --all-databases
 ```
 
-## Fix --read only error
+## Fix `--read only` error
 ```
 SET GLOBAL read_only = OFF;
 ```
