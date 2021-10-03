@@ -87,3 +87,25 @@ sudo mysqlcheck -u root -p --all-databases
 ```
 SET GLOBAL read_only = OFF;
 ```
+
+## Create pseudo-random UUIDs
+The first four characters of this UUID value comes from the MD5 hash of the concatenation of the current year and week number. This value is, of course, static over a week. The remaining of the UUID value comes from the MD5 of a random value and the current time at a precision of 1us. The third field is prefixed with a “4” to indicate it is a version 4 UUID type. There are 65536 possible prefixes so, during a week, only 1/65536 of the table rows are required in the memory to avoid a read IOP upon insertion. That’s much easier to manage than mySQLs `UUID()` function output.
+```
+drop function if exists f_new_uuid; 
+delimiter ;;
+CREATE FUNCTION `f_new_uuid`() RETURNS char(36)
+    DETERMINISTIC
+BEGIN
+    DECLARE cNewUUID char(36);
+    DECLARE cMd5Val char(32);
+ 
+ 
+    set cMd5Val = md5(concat(rand(),now(6)));
+    set cNewUUID = concat(left(md5(concat(year(now()),week(now()))),4),left(cMd5Val,4),'-',
+        mid(cMd5Val,5,4),'-4',mid(cMd5Val,9,3),'-',mid(cMd5Val,13,4),'-',mid(cMd5Val,17,12));
+ 
+    RETURN cNewUUID;
+END;;
+delimiter ;
+```
+Taken from [this](https://www.percona.com/blog/2019/11/22/uuids-are-popular-but-bad-for-performance-lets-discuss/) website.
