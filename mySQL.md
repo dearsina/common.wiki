@@ -84,7 +84,7 @@ Set the following value in the `/etc/mysql/my.cnf` file:
 ```
 # Solve “MySQL server is running with the –secure-file-priv” error
 # when trying to export a file using SELECT * INTO OUTFILE
-secure_file_priv=NULL
+secure_file_priv=""
 ```
 
 ## Find any corrupted tables
