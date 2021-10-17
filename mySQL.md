@@ -29,6 +29,7 @@ sudo mysql -u root -p
 create database `app`;
 create user 'app'@'localhost' identified by '[ENTER PASSWORD HERE]';
 grant all privileges on app.* to 'app'@'localhost';
+grant FILE on app.* to 'app'@'localhost';
 flush privileges;
 exit;
 ```
@@ -46,6 +47,7 @@ sudo apt install mysql-server -y
 sudo mysql -u root -p
 create database `[ENTER DB NAME HERE]`;
 grant all privileges on [ENTER DB NAME HERE].* to 'app'@'localhost';
+grant FILE on [ENTER DB NAME HERE].* to 'app'@'localhost';
 flush privileges;
 exit;
 ```
