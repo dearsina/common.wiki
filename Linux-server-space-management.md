@@ -1,3 +1,13 @@
+### How much space is left on the drive
+```
+df -h
+```
+The list of filesystems includes your physical hard drive, as well as virtual hard drives:
+
+* **/dev/sda2** – This is your physical hard drive. It may be listed as /sda1, /sda0, or you may even have more than one. /dev stands for device.
+* **udev** – This is a virtual directory for the /dev directory. This is part of the Linux operating system.
+* **tmpfs** – You may have several of these. These are used by /run and other Linux processes as temporary filesystems for running the operating system. For example, the tmpfs /run/lock is used to create lockfiles. These are the files that prevent multiple users from changing the same file at the same time.
+
 ### See where space is taken
 ```
 sudo du --max-depth=2 --human-readable / | sort --human-numeric-sort
