@@ -58,6 +58,12 @@ SET GLOBAL log_bin_trust_function_creators = 1;
 exit;
 ```
 
+## Erase old binary logs
+```
+PURGE BINARY LOGS BEFORE DATE(NOW() - INTERVAL 3 DAY) + INTERVAL 0 SECOND;
+```
+This will erase all binary logs before midnight 3 days ago.
+
 ## Find mySQL error log locations
 ```
 sudo mysql -u root -p -se "SHOW VARIABLES" | grep -e log_error -e general_log -e slow_query_log
