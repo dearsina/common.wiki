@@ -10,7 +10,7 @@ The list of filesystems includes your physical hard drive, as well as virtual ha
 
 ### See where space is taken
 ```
-sudo du --max-depth=2 --human-readable / | sort --human-numeric-sort
+sudo du --max-depth=5 --human-readable / | sort --human-numeric-sort
 ```
 
 ### Use NCDU, visual GUI
