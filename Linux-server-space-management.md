@@ -55,3 +55,9 @@ sudo lsof / | grep deleted
 ```
 sudo lsof / | grep deleted | awk ’{ print $2 }’ | xargs kill -9
 ```
+
+### Create a buffer file
+Buffer files are useful in cases where the mySQL binary log becomes so big it becomes impossible to restart mySQL to remove the logs.
+```
+fallocate -l 500M Buffer
+```
