@@ -6,3 +6,7 @@ sudo htop
 ```
 dpkg -l | grep "what I am looking for"
 ```
+### See PHP threads running
+```
+ps ax | grep php
+```
