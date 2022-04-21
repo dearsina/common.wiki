@@ -10,3 +10,7 @@ dpkg -l | grep "what I am looking for"
 ```
 ps ax | grep php
 ```
+### RAM usage
+```
+free -h
+```
