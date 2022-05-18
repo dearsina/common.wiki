@@ -1,7 +1,10 @@
-### Restart mySQL and Apache2
+### Restart Apache2
+```
+sudo systemctl restart apache2
+```
+### Restart mySQL
 ```
 sudo service mysql restart
-sudo systemctl restart apache2
 ```
 ### Task manager
 ```
