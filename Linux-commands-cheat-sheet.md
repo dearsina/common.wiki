@@ -1,3 +1,8 @@
+### Restart mySQL and Apache2
+```
+sudo service mysql restart
+sudo systemctl restart apache2
+```
 ### Task manager
 ```
 sudo htop
