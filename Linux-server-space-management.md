@@ -58,7 +58,7 @@ sudo lsof / | grep deleted
 
 ### Kill all jobs hold files (not sure if this is a good idea)
 ```
-sudo lsof / | grep deleted | awk ’{ print $2 }’ | xargs kill -9
+sudo lsof / | grep deleted | awk '{ print $2 }' | sudo xargs kill -9
 ```
 
 ### Create a buffer file
