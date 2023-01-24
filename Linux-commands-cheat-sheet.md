@@ -10,6 +10,10 @@ sudo service mysql restart
 ```
 sudo htop
 ```
+### See the command ran for a given pID
+```
+ps -o cmd fp <PID>
+```
 ### See what's installed
 ```
 dpkg -l | grep "what I am looking for"
