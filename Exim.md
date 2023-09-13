@@ -22,3 +22,8 @@ Link keys
 sudo ln -s /etc/letsencrypt/live/askopi.co.uk/privkey.pem /etc/exim4/exim.key
 sudo ln -s /etc/letsencrypt/live/askopi.co.uk/fullchain.pem /etc/exim4/exim.crt
 ```
+An executable script file named /etc/letsencrypt/renewal-hooks/deploy/exim4.sh with the following two lines of content is restarting exim4 whenever a new certificate has been issued:
+```
+#!/bin/sh
+systemctl restart exim4
+```
