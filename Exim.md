@@ -13,3 +13,12 @@ HELO test
 MAIL FROM: info@kycdd.co.za
 RCPT TO: workflow@inbox.askopi.co.uk
 ```
+Will also test, but just repeats messages from log if there is an error
+```
+echo "Test email" | mail -s "Test subject" workflow@inbox.askopi.co.uk
+```
+Link keys
+```
+sudo ln -s /etc/letsencrypt/live/askopi.co.uk/privkey.pem /etc/exim4/exim.key
+sudo ln -s /etc/letsencrypt/live/askopi.co.uk/fullchain.pem /etc/exim4/exim.crt
+```
