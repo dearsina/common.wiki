@@ -40,3 +40,18 @@ Enter the following line on a new line in the crontab
 * * * * * php -r 'require "/var/www/html/app/settings.php";$instance = new \App\Common\CronJob\CronJob();$instance->runScheduled();'  1>> /var/log/cron_jobs.log 2>&1
 ```
 Save and exit (`Ctrl + X`).
+### Kill the WebSockets Server
+At times, the server will act up and not accept any new connections. To identify and kill it, run the following command:
+```
+sudo netstat -anp|grep 8080
+```
+You will get an answer like this:
+```
+tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN      3924043/php
+
+```
+Find the PID, which in the example above is `3924043`, and kill the process:
+```
+sudo kill -9 3924043
+```
+This will trigger a restart of the cronjob job and the server should bounce back.
