@@ -48,7 +48,6 @@ sudo netstat -anp|grep 8080
 You will get an answer like this:
 ```
 tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN      3924043/php
-
 ```
 Find the PID, which in the example above is `3924043`, and kill the process:
 ```
