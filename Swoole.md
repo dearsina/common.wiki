@@ -1,8 +1,16 @@
 ## Install
 Install Swoole.
 ```
+# DEPRECIATED
 sudo pecl install swoole
 ```
+```
+apt update
+apt install -y software-properties-common && add-apt-repository ppa:openswoole/ppa -y
+apt install -y php7.4-openswoole
+
+```
+
 Say yes to all the options.
 ```
 enable sockets supports? [no] : yes
