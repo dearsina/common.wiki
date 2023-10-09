@@ -4,6 +4,7 @@ Install Swoole.
 # DEPRECIATED
 sudo pecl install swoole
 ```
+Ubuntu 22+:
 ```
 apt update
 apt install -y software-properties-common && add-apt-repository ppa:openswoole/ppa -y
