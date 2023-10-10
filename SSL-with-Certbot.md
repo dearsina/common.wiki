@@ -9,6 +9,7 @@ sudo apt-get -y update
 sudo apt-get -y install certbot python3-certbot-dns-linode
 ```
 ### SSL certificates
+For the command to work It might require Linode.ini to be initiated:
 ```
 sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 ```
