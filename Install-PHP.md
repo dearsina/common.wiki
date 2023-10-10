@@ -7,7 +7,10 @@ sudo apt -y install composer libapache2-mod-php php-mysql php-pear php-dev php-c
 
 ### Install PHP 8.1 since PHP 7.4 is not being supported anymore
 ```
-sudo apt install php libapache2-mod-php
+sudo apt update
+sudo apt install php
+php -v #Check PHP version if installed
+
 
 ```
 ### Install YAML
