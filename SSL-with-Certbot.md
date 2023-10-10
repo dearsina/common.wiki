@@ -19,7 +19,7 @@ Add the following
 # Linode API credentials used by Certbot
 dns_linode_key = [YOUR_API_KEY]
 ```
-
+## Install SSL
 ```
 sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 ```
