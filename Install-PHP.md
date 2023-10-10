@@ -13,7 +13,7 @@ php -v #Check PHP version installed
 
 
 ```
-### Install YAML ~ Configurations for PHP 7.4 Only
+### Install YAML ~ PHP 7.4 Only
 ```
 pecl install yaml
 cd /etc/php/7.4/apache2/
@@ -23,7 +23,7 @@ sudo echo "extension=yaml.so" >> php.ini
 php -m | grep yaml
 
 ```
-### Installing YAML - PHP Extension 
+### Installing YAML (PHP 8.1+) 
 ```
 sudo apt install php-yaml
 sudo systemctl restart apache2
