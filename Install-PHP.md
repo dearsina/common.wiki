@@ -9,7 +9,7 @@ sudo apt -y install composer libapache2-mod-php php-mysql php-pear php-dev php-c
 ```
 sudo apt update
 sudo apt install php
-php -v #Check PHP version if installed
+php -v #Check PHP version installed
 
 
 ```
