@@ -29,14 +29,7 @@ sudo mysql -u root -p
 create database `app`;
 create user 'app'@'localhost' identified by '[ENTER PASSWORD HERE]';
 grant all privileges on app.* to 'app'@'localhost';
-```
-If this does not work: 
-```
-grant FILE on app.* to 'app'@'localhost';
-```
-use this one:
-```
-GRANT FILE ON *.* TO 'app'@'localhost';
+grant FILE ON app.* to 'app'@'localhost';
 ```
 Then Continue
 ```
