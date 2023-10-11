@@ -19,7 +19,7 @@ Add the following
 # Linode API credentials used by Certbot
 dns_linode_key = [YOUR_API_KEY]
 ```
-# Make sure Unsafe /var/www/linode.ini has permissions right
+### Make sure Unsafe /var/www/linode.ini has permissions right
 sudo chmod 600 /var/www/linode.ini
 ```
 ### Install SSL
