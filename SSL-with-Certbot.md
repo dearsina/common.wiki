@@ -72,7 +72,7 @@ certbot renew >> /var/log/certbot-renew.cronlog 2>&1                # Renew the 
 ```
 <IfModule mod_ssl.c>
     <VirtualHost *:443>
-        ServerName xeflow.dev
+        ServerName [DOMAIN NAME]
         
         DocumentRoot /var/www/html
         
@@ -85,13 +85,20 @@ certbot renew >> /var/log/certbot-renew.cronlog 2>&1                # Renew the 
         AllowEncodedSlashes NoDecode
 
         SSLEngine on
-        SSLCertificateFile /etc/letsencrypt/live/xeflow.dev-0001/fullchain.pem
-        SSLCertificateKeyFile /etc/letsencrypt/live/xeflow.dev-0001/privkey.pem
+        SSLCertificateFile /etc/letsencrypt/live/[DOMAIN NAME]-0001/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/[DOMAIN NAME]-0001/privkey.pem
 
         Include /etc/letsencrypt/options-ssl-apache.conf
     </VirtualHost>
 </IfModule>
+```
+Double-check if certbot is installed and run the request certificate command 
+```
+sudo apt-get install python3-certbot-dns-linode
+sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /etc/letsencrypt/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 
+
+```
 ## Restart Apache
 ```
 sudo systemctl restart apache2
