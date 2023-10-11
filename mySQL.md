@@ -31,6 +31,7 @@ create user 'app'@'localhost' identified by '[ENTER PASSWORD HERE]';
 grant all privileges on app.* to 'app'@'localhost';
 ```
 If this does not work: 
+```
 grant FILE on app.* to 'app'@'localhost';
 ```
 use this one:
