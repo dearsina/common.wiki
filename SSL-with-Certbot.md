@@ -20,6 +20,7 @@ Add the following
 dns_linode_key = [YOUR_API_KEY]
 ```
 ### Make sure /var/www/linode.ini has permissions right
+```
 sudo chmod 600 /var/www/linode.ini
 ```
 ### Install SSL
