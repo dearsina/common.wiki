@@ -34,8 +34,6 @@ grant all privileges on app.* to 'app'@'localhost';
 ```
 Use This
 ```
-
-```
 GRANT FILE ON *.* TO 'app'@'localhost';
 flush privileges;
 exit;
