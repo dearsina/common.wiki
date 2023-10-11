@@ -38,6 +38,8 @@ use this one:
 ```
 GRANT FILE ON *.* TO 'app'@'localhost';
 ```
+Then Continue
+```
 flush privileges;
 exit;
 ```
