@@ -21,8 +21,7 @@ enable json support? [no] : yes
 enable curl support? [no] : yes
 
 ```
-```
-#DEPRECIATED - Go to the PHP folder, most probably `/etc/php/7.4/cli/` and add `extension=swoole.so` to the `php.ini` file, then check that the Swoole extension has been enabled:
+# DEPRECIATED - Go to the PHP folder, most probably `/etc/php/7.4/cli/` and add `extension=swoole.so` to the `php.ini` file, then check that the Swoole extension has been enabled:
 ```
 ```
 cd /etc/php/7.4/cli/
