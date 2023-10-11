@@ -68,6 +68,30 @@ date >> /var/log/certbot-renew.cronlog                              # Store the 
 certbot renew >> /var/log/certbot-renew.cronlog 2>&1                # Renew the SSL certificate, log everything
 /etc/init.d/apache2 restart >> /var/log/certbot-renew.cronlog 2>&1  # Restart apache, log everything
 ```
+### Quality check: Make sure your file "000-default-le-ssl.conf" Looks something like this: 
+```
+<IfModule mod_ssl.c>
+    <VirtualHost *:443>
+        ServerName xeflow.dev
+        
+        DocumentRoot /var/www/html
+        
+        <Directory /var/www/html/>
+            Options FollowSymLinks
+            AllowOverride All
+            Require all granted
+        </Directory>
+
+        AllowEncodedSlashes NoDecode
+
+        SSLEngine on
+        SSLCertificateFile /etc/letsencrypt/live/xeflow.dev-0001/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/xeflow.dev-0001/privkey.pem
+
+        Include /etc/letsencrypt/options-ssl-apache.conf
+    </VirtualHost>
+</IfModule>
+
 ## Restart Apache
 ```
 sudo systemctl restart apache2
