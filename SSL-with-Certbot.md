@@ -86,9 +86,10 @@ certbot renew >> /var/log/certbot-renew.cronlog 2>&1                # Renew the 
 Double-check if certbot is installed and run the request certificate command 
 ```
 sudo apt-get install python3-certbot-dns-linode
-# This will request the certificate, state the correct domain to pull certificate from the Linode records
+```
+# Request the certificate, state the correct domain to pull the certificate from the Linode records
+```
 sudo certbot certonly
-
 ```
 ## Restart Apache
 ```
