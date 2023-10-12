@@ -4,14 +4,12 @@ Current supported version is 7.4.
 sudo apt -y install php7.4
 sudo apt -y install composer libapache2-mod-php php-mysql php-pear php-dev php-curl libcurl4-openssl-dev php-zip php-intl qpdf libmagickcore-6* php-imagick php-pear libyaml-dev php7.4-gd gnuplot
 ```
-
-### Install PHP 8.1 since PHP 7.4 is not being supported anymore
+### Install latest PHP version [or specify sudo apt install php8.1] 
 ```
 sudo apt update
-sudo apt install php
+sudo apt install PHP
+sudo apt -y --dry-run install composer libapache2-mod-php php-mysql php-pear php-dev php-curl libcurl4-openssl-dev php-zip php-intl qpdf libmagickcore-6* php-imagick php-pear libyaml-dev php8.1-gd gnuplot
 php -v #Check PHP version installed
-
-
 ```
 ### Install YAML ~ PHP 7.4 Only
 ```
@@ -26,9 +24,10 @@ php -m | grep yaml
 ### Installing YAML (PHP 8.1+) 
 ```
 sudo apt install php-yaml
+sudo nano /etc/php/8.1/cli/php.ini
+sudo nano /etc/php/8.1/apache2/php.ini
 sudo systemctl restart apache2
 php -m | grep yaml
-
 ```
 ### Composer
 Install the following packages:
