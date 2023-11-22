@@ -17,6 +17,7 @@ sudo nano linode.ini
 # Linode API credentials used by Certbot
 dns_linode_key = [YOUR_API_KEY]
 ```
+Where to find Linode key? = On your linode account on the user profile look for [API Tokens], make sure to have full permissions for the token https://cloud.linode.com/profile/tokens.
 ### Make sure /var/www/linode.ini has permissions right
 ```
 sudo chmod 600 /var/www/linode.ini
@@ -26,6 +27,26 @@ Install SSL using the linode-DNS method
 ```
 sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 ```
+### Error note:
+When adding a certificate you might come across an error like: 
+```
+IMPORTANT NOTES:
+ - The following errors were reported by the server:
+
+   Domain: kycdd.dev
+   Type:   unauthorized
+   Detail: No TXT record found at _acme-challenge.kycdd.dev
+
+   Domain: kycdd.dev
+   Type:   unauthorized
+   Detail: No TXT record found at _acme-challenge.kycdd.dev
+
+   To fix these errors, please make sure that your domain name was
+   entered correctly and the DNS A/AAAA record(s) for that domain
+   contain(s) the right IP address.
+```
+To resolve this, please double check your DNS records and make sure they are pointing tot he right server. do a ping or use online tools 
+
 ## Update SSL configuration
 Update the following settings in `/etc/letsencrypt/options-ssl-apache.conf`
 ```
@@ -58,8 +79,8 @@ Add the following to `/etc/apache2/sites-enabled/000-default-le-ssl.conf`
         AllowEncodedSlashes NoDecode
 
         SSLEngine on
-        SSLCertificateFile /etc/letsencrypt/live/[DOMAIN NAME]-0001/fullchain.pem
-        SSLCertificateKeyFile /etc/letsencrypt/live/[DOMAIN NAME]-0001/privkey.pem
+        SSLCertificateFile /etc/letsencrypt/live/[DOMAIN NAME]/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/[DOMAIN NAME]/privkey.pem
 
         Include /etc/letsencrypt/options-ssl-apache.conf
     </VirtualHost>
