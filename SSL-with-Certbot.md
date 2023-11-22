@@ -17,7 +17,8 @@ sudo nano linode.ini
 # Linode API credentials used by Certbot
 dns_linode_key = [YOUR_API_KEY]
 ```
-Where to find Linode key? = On your linode account on the user profile look for [API Tokens], make sure to have full permissions for the token https://cloud.linode.com/profile/tokens.
+Where to find the Linode key? = On your Linode account on the user profile look for [API Tokens], make sure to have full permissions for the token https://cloud.linode.com/profile/tokens.
+
 ### Make sure /var/www/linode.ini has permissions right
 ```
 sudo chmod 600 /var/www/linode.ini
@@ -28,7 +29,8 @@ Install SSL using the linode-DNS method
 sudo certbot certonly --cert-name [INSERT DOMAIN HERE] --dns-linode --dns-linode-credentials /var/www/linode.ini -d "*.[INSERT DOMAIN HERE]" -d [INSERT DOMAIN HERE]
 ```
 ### Error note:
-When adding a certificate you might come across an error like: 
+
+When adding a certificate you might come across an error like this: 
 ```
 IMPORTANT NOTES:
  - The following errors were reported by the server:
@@ -45,7 +47,7 @@ IMPORTANT NOTES:
    entered correctly and the DNS A/AAAA record(s) for that domain
    contain(s) the right IP address.
 ```
-To resolve this, please double check your DNS records and make sure they are pointing tot he right server. do a ping or use online tools 
+To resolve this, please double-check your DNS records and make sure they are pointing to the right server. do a ping or use online tools 
 
 ## Update SSL configuration
 Update the following settings in `/etc/letsencrypt/options-ssl-apache.conf`
