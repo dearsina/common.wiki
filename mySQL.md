@@ -38,6 +38,13 @@ GRANT FILE ON *.* TO 'app'@'localhost';
 flush privileges;
 exit;
 ```
+### Reset Root password: or any user 
+```
+mysql -u root -p
+SELECT user,plugin,host FROM mysql.user WHERE user = 'root';
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '[ENTER_NEW_PASSWORD]';
+FLUSH PRIVILEGES;
+```
 ### Re-install mySQL
 In case you get stuck
 ```
