@@ -26,3 +26,7 @@ ps ax | grep php
 ```
 free -h
 ```
+### Kill LibreOffice file locks
+```
+sudo lsof -u www-data | awk '/soffice.b/ {print $2}' | uniq | sudo xargs -r kill
+```
