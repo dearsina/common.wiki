@@ -42,7 +42,7 @@ exit;
 ```
 mysql -u root -p
 SELECT user,plugin,host FROM mysql.user WHERE user = 'root';
-ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '[ENTER_NEW_PASSWORD]';
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'ENTER_NEW_PASSWORD';
 FLUSH PRIVILEGES;
 ```
 ### Re-install mySQL
