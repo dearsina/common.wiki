@@ -22,6 +22,10 @@ dpkg -l | grep "what I am looking for"
 ```
 ps ax | grep php
 ```
+### See how long a thread has been running for
+```
+ps -p <PID> -o etime
+```
 ### RAM usage
 ```
 free -h
