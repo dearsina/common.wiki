@@ -99,12 +99,24 @@ Set the following value in the `/etc/mysql/my.cnf` file:
 innodb_force_recovery = 1
 ```
 
-## Solve `secure-file-priv` error
-Set the following value in the `/etc/mysql/my.cnf` file:
+## Edits to the mySQL config file
+Set the following values in the `/etc/mysql/mysql.cnf` file:
 ```
+# Set to 1 to check for table corruption if server doesn't start up
+innodb_force_recovery = 0
+
 # Solve “MySQL server is running with the –secure-file-priv” error
 # when trying to export a file using SELECT * INTO OUTFILE
 secure_file_priv=""
+
+# To prevent the logs from filling up the server
+# expire_logs_days is depreciated, using seconds instead
+# Setting the logs to expire after 3 x 86400 seconds (3 days)
+binlog_expire_logs_seconds = 259200
+
+# To prevent "waiting for handler commit" issues
+# https://stackoverflow.com/questions/72029457/mysql-waiting-for-handler-commit
+replica_parallel_workers = 1
 ```
 
 ## Find any corrupted tables
