@@ -66,3 +66,9 @@ Buffer files are useful in cases where the mySQL binary log becomes so big it be
 ```
 fallocate -l 500M /var/www/tmp/Buffer
 ```
+
+### Delete all UUID files in a folder
+Deletes all files where the entire filename is a UUID.
+```
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' -exec rm {} +
+```
