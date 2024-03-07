@@ -66,6 +66,10 @@ You will get an answer like this:
 ```
 tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN      3924043/php
 ```
+Alternatively, you can run the following command to get more detail about the process:
+```
+sudo netstat -anp | grep ':8080' | grep -v 'ESTABLISHED -' | awk '{print $7}' | cut -d'/' -f1 | uniq | xargs -I {} ps -o pid,lstart,cmd -p {}
+```
 Find the PID, which in the example above is `3924043`, and kill the process:
 ```
 sudo kill -9 3924043
