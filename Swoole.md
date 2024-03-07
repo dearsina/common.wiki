@@ -70,4 +70,7 @@ Find the PID, which in the example above is `3924043`, and kill the process:
 ```
 sudo kill -9 3924043
 ```
-This will trigger a restart of the cronjob job and the server should bounce back.
+This will trigger a restart of the cronjob job and the server should bounce back. If there are many PIDs, and you need to kill them all, run:
+```
+sudo netstat -anp | grep ':8080' | grep -v 'ESTABLISHED -' | awk '{print $7}' | cut -d'/' -f1 | uniq | xargs -I {} sudo kill -9 {}
+```
