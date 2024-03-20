@@ -72,3 +72,7 @@ Deletes all files where the entire filename is a UUID.
 ```
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' -exec rm {} +
 ```
+## Erase all binary logs
+```
+PURGE BINARY LOGS BEFORE NOW();
+```
