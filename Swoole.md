@@ -78,3 +78,26 @@ This will trigger a restart of the cronjob job and the server should bounce back
 ```
 sudo netstat -anp | grep ':8080' | grep -v 'ESTABLISHED -' | awk '{print $7}' | cut -d'/' -f1 | uniq | xargs -I {} sudo kill -9 {}
 ```
+## WebSockets on port 443
+Ensure the required Apache modules are enabled:
+```
+sudo a2enmod ssl
+sudo a2enmod proxy
+sudo a2enmod proxy_http
+sudo a2enmod proxy_wstunnel
+sudo systemctl restart apache2
+```
+
+Add the following to the VirtualHost*:443
+```
+    # Ensure this is a WebSocket connection
+    RewriteEngine On
+    RewriteCond %{HTTP:Upgrade} =websocket [NC]
+    RewriteRule /wss/(.*) wss://localhost:8080/$1 [P,L]
+
+    # Proxy WebSocket requests
+    ProxyPass "/wss" "wss://localhost:8080/"
+    ProxyPassReverse "/wss" "wss://localhost:8080/"
+
+    # No need to proxy other HTTPS requests; they will be served from the document root
+```
