@@ -91,15 +91,15 @@ sudo systemctl restart apache2
 Create a separate VirtualHost *:443, which is only relevant for requests to the ws subdomain. Websockets requests need to have their own section so that there is a section dedicated to https, otherwise we get a 500 error.
 ```
 <VirtualHost *:443>
-	ServerAdmin info@kycdd.co.za
+	ServerAdmin [EMAIL]
 	ServerName ws.[DOMAIN]
 	DocumentRoot /var/www/html
 
 	ErrorLog ${APACHE_LOG_DIR}/error_ws.log
 	CustomLog ${APACHE_LOG_DIR}/access_ws.log combined
 
-	SSLCertificateFile /etc/letsencrypt/live/askopi.co.uk/fullchain.pem
-	SSLCertificateKeyFile /etc/letsencrypt/live/askopi.co.uk/privkey.pem
+	SSLCertificateFile /etc/letsencrypt/live/[DOMAIN]/fullchain.pem
+	SSLCertificateKeyFile /etc/letsencrypt/live/[DOMAIN]/privkey.pem
 	Include /etc/letsencrypt/options-ssl-apache.conf
 	AllowEncodedSlashes NoDecode
 
