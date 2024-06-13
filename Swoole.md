@@ -103,23 +103,23 @@ Create a separate VirtualHost *:443, which is only relevant for requests to the 
 	Include /etc/letsencrypt/options-ssl-apache.conf
 	AllowEncodedSlashes NoDecode
 
-    # Enable SSL Proxy Engine
-    SSLEngine On
-    SSLProxyEngine On
-    SSLProxyVerify none
+	# Enable SSL Proxy Engine
+	SSLEngine On
+	SSLProxyEngine On
+	SSLProxyVerify none
 	# Either one of these being off is sufficient, but we're including both just in case
-    SSLProxyCheckPeerCN off
-    SSLProxyCheckPeerName off
+	SSLProxyCheckPeerCN off
+	SSLProxyCheckPeerName off
 
-    # Ensure this is a WebSocket connection
+	# Ensure this is a WebSocket connection
 	RewriteEngine On
 	RewriteCond %{REQUEST_SCHEME} ^wss$ [NC]  # Check for wss scheme
 	RewriteCond %{HTTP:Upgrade} =websocket [NC]  # Check for Upgrade header
 	RewriteRule ^(.*)$ wss://localhost:8080/$1 [P,L]
 
-    # Proxy WebSocket requests
-    ProxyPass "/" "wss://localhost:8080/"
-    ProxyPassReverse "/" "wss://localhost:8080/"
+	# Proxy WebSocket requests
+	ProxyPass "/" "wss://localhost:8080/"
+	ProxyPassReverse "/" "wss://localhost:8080/"
 	# ProxyPass cannot be filtered for subdomains, only paths after the domain
 </VirtualHost>
 ```
