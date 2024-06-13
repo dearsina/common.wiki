@@ -88,16 +88,38 @@ sudo a2enmod proxy_wstunnel
 sudo systemctl restart apache2
 ```
 
-Add the following to the VirtualHost*:443
+Create a separate VirtualHost *:443, which is only relevant for requests to the ws subdomain. Websockets requests need to have their own section so that there is a section dedicated to https, otherwise we get a 500 error.
 ```
+<VirtualHost *:443>
+	ServerAdmin info@kycdd.co.za
+	ServerName ws.[DOMAIN]
+	DocumentRoot /var/www/html
+
+	ErrorLog ${APACHE_LOG_DIR}/error_ws.log
+	CustomLog ${APACHE_LOG_DIR}/access_ws.log combined
+
+	SSLCertificateFile /etc/letsencrypt/live/askopi.co.uk/fullchain.pem
+	SSLCertificateKeyFile /etc/letsencrypt/live/askopi.co.uk/privkey.pem
+	Include /etc/letsencrypt/options-ssl-apache.conf
+	AllowEncodedSlashes NoDecode
+
+    # Enable SSL Proxy Engine
+    SSLEngine On
+    SSLProxyEngine On
+    SSLProxyVerify none
+	# Either one of these being off is sufficient, but we're including both just in case
+    SSLProxyCheckPeerCN off
+    SSLProxyCheckPeerName off
+
     # Ensure this is a WebSocket connection
-    RewriteEngine On
-    RewriteCond %{HTTP:Upgrade} =websocket [NC]
-    RewriteRule /wss/(.*) wss://localhost:8080/$1 [P,L]
+	RewriteEngine On
+	RewriteCond %{REQUEST_SCHEME} ^wss$ [NC]  # Check for wss scheme
+	RewriteCond %{HTTP:Upgrade} =websocket [NC]  # Check for Upgrade header
+	RewriteRule ^(.*)$ wss://localhost:8080/$1 [P,L]
 
     # Proxy WebSocket requests
-    ProxyPass "/wss" "wss://localhost:8080/"
-    ProxyPassReverse "/wss" "wss://localhost:8080/"
-
-    # No need to proxy other HTTPS requests; they will be served from the document root
+    ProxyPass "/" "wss://localhost:8080/"
+    ProxyPassReverse "/" "wss://localhost:8080/"
+	# ProxyPass cannot be filtered for subdomains, only paths after the domain
+</VirtualHost>
 ```
