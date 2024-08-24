@@ -1,7 +1,7 @@
 ## Install
 Install Swoole.
-```
 ### DEPRICATED
+```
 sudo pecl install swoole
 ```
 Ubuntu 22+:
