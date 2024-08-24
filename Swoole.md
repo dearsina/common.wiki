@@ -1,7 +1,7 @@
 ## Install
 Install Swoole.
 ```
-# DEPRICATED
+### DEPRICATED
 sudo pecl install swoole
 ```
 Ubuntu 22+:
@@ -10,8 +10,9 @@ apt update
 apt install -y software-properties-common && add-apt-repository ppa:openswoole/ppa -y
 apt install -y php7.4-openswoole
 
+### DEPRICATED
 ```
-Say yes to all the options. - # DEPRECIATED
+Say yes to all the options. - 
 ```
 enable sockets supports? [no] : yes
 enable openssl support? [no] : yes
@@ -20,7 +21,7 @@ enable mysqlnd support? [no] : yes
 enable json support? [no] : yes
 enable curl support? [no] : yes
 ```
-# DEPRICATED
+### DEPRICATED
 - Go to the PHP folder, most probably `/etc/php/7.4/cli/` and add `extension=swoole.so` to the `php.ini` file, then check that the Swoole extension has been enabled:
 ```
 cd /etc/php/7.4/cli/
