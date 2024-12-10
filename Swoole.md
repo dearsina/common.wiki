@@ -14,7 +14,7 @@ sudo wget http://pear.php.net/go-pear.phar
 sudo php go-pear.phar
 sudo pecl install openswoole-22.0.0
 ```
-Say yes to all the options except PostgreSQL. - 
+Say yes to all the options except Postgres. - 
 ```
 enable sockets supports? [no] : yes
 enable openssl support? [no] : yes
@@ -22,7 +22,7 @@ enable http2 support? [no] : yes
 enable mysqlnd support? [no] : yes
 enable json support? [no] : yes
 enable curl support? [no] : yes
-enable postgresql support? [no] : no
+enable postgres support? [no] : no
 ```
 ### DEPRECATED
 - Go to the PHP folder, most probably `/etc/php/7.4/cli/` and add `extension=swoole.so` to the `php.ini` file, then check that the Swoole extension has been enabled:
