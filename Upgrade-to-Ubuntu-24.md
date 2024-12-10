@@ -2,10 +2,16 @@ Upgrade to Ubuntu 22
 ```
 sudo apt update
 sudo do-release-upgrade --allow-third-party
-sudo apt-get clean
+
 ```
 Ensure we have enough space to install Ubuntu 24
 ```
+sudo apt-get clean
+df -h
+```
+Install Ubuntu 24
+```
+sudo apt update
 sudo do-release-upgrade --allow-third-party
 ```
 Install a PHP respository that has PHP7.4
