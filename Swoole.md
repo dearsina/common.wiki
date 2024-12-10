@@ -1,9 +1,6 @@
 ## Install
 Install Swoole.
-### DEPRECATED
-```
-sudo pecl install swoole
-```
+
 Ubuntu 22+:
 ```
 sudo apt update
@@ -11,6 +8,11 @@ sudo apt install -y software-properties-common
 sudo add-apt-repository ppa:openswoole/ppa -y
 sudo apt install -y php7.4-openswoole
 ```
+If that fails, try PECL:
+```
+sudo pecl install swoole
+```
+
 
 ### DEPRECATED
 Say yes to all the options. - 
