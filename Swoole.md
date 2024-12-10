@@ -10,11 +10,10 @@ sudo apt install -y php7.4-openswoole
 ```
 If that fails, try PECL:
 ```
+sudo wget http://pear.php.net/go-pear.phar
+sudo php go-pear.phar
 sudo pecl install swoole
 ```
-
-
-### DEPRECATED
 Say yes to all the options. - 
 ```
 enable sockets supports? [no] : yes
