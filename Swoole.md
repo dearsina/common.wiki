@@ -12,7 +12,7 @@ If that fails, try PECL:
 ```
 sudo wget http://pear.php.net/go-pear.phar
 sudo php go-pear.phar
-sudo pecl install swoole
+sudo pecl install openswoole-22.0.0
 ```
 Say yes to all the options. - 
 ```
