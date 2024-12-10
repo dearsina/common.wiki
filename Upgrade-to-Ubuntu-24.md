@@ -14,7 +14,7 @@ Install Ubuntu 24
 sudo apt update
 sudo do-release-upgrade --allow-third-party
 ```
-Install a PHP respository that has PHP7.4
+Install a PHP repository that has PHP7.4, then re-install PHP7.4
 ```
 sudo add-apt-repository ppa:ondrej/php
 sudo apt update
