@@ -2,7 +2,7 @@
 Current supported version is 7.4.
 ```
 sudo apt -y install php7.4
-sudo apt -y install composer libapache2-mod-php php-mysql php-pear php-dev php-curl libcurl4-openssl-dev php-zip php-intl qpdf libmagickcore-6* php-imagick php-pear libyaml-dev php7.4-gd php7.4-bcmath gnuplot
+sudo apt -y install composer libapache2-mod-php7.4 php7.4-mysql php-pear php7.4-dev php7.4-curl libcurl4-openssl-dev php7.4-zip php7.4-intl qpdf libmagickcore-6* php7.4-imagick  libyaml-dev php7.4-gd php7.4-bcmath gnuplot
 ```
 ### Install latest PHP version [or specify sudo apt install php8.1] 
 ```
