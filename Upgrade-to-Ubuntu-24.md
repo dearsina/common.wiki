@@ -31,3 +31,14 @@ phpize
 make
 sudo make install
 ```
+Update image package links if the following line gives errors:
+```
+convert --version
+```
+
+```
+sudo ln -s /usr/lib/x86_64-linux-gnu/libwebp.so.7 /usr/lib/x86_64-linux-gnu/libwebp.so.6
+sudo ln -s /usr/lib/x86_64-linux-gnu/libIlmImf-2_5.so.25 /usr/lib/x86_64-linux-gnu/libIlmImf-2_3.so.24
+sudo ln -s /usr/lib/x86_64-linux-gnu/libx265.so.199 /usr/lib/x86_64-linux-gnu/libx265.so.179
+sudo ldconfig
+```
