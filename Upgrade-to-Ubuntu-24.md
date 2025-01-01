@@ -48,11 +48,16 @@ phpize
 make
 sudo make install
 ```
-Update image package links if the following line gives errors:
+Check if ImageMagick works fine:
 ```
 convert --version
 ```
-
+if ImageMagick is giving issues, make sure you're running the latest version of ImageMagick:
+```
+sudo mv /usr/local/bin/convert /usr/local/bin/convert-old
+hash -r
+```
+Alternatively, update image package links:
 ```
 sudo ln -s /usr/lib/x86_64-linux-gnu/libwebp.so.7 /usr/lib/x86_64-linux-gnu/libwebp.so.6
 sudo ln -s /usr/lib/x86_64-linux-gnu/libIlmImf-2_5.so.25 /usr/lib/x86_64-linux-gnu/libIlmImf-2_3.so.24
