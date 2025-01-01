@@ -3,6 +3,10 @@ Upgrade to Ubuntu 22
 sudo apt update
 sudo apt install update-manager-core
 sudo apt upgrade -y
+
+# The above command may require a reboot, in which case:
+sudo reboot
+
 sudo do-release-upgrade --allow-third-party
 
 ```
