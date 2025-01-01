@@ -2,6 +2,7 @@ Upgrade to Ubuntu 22
 ```
 sudo apt update
 sudo apt install update-manager-core
+sudo apt upgrade -y
 sudo do-release-upgrade --allow-third-party
 
 ```
