@@ -25,7 +25,7 @@ Install a PHP repository that has PHP7.4, then re-install PHP7.4
 sudo apt remove php*
 sudo add-apt-repository ppa:ondrej/php
 sudo apt update
-sudo apt -y install composer libapache2-mod-php7.4 php7.4-mysql php-pear php7.4-dev php7.4-curl libcurl4-openssl-dev php7.4-zip php7.4-intl qpdf libmagickcore-6* php7.4-imagick  libyaml-dev php7.4-gd php7.4-bcmath php-xml php7.4-xml gnuplot
+sudo apt -y install composer libapache2-mod-php7.4 php7.4-mysql php-pear php7.4-dev php7.4-curl libcurl4-openssl-dev php7.4-zip php7.4-intl qpdf libmagickcore-6* php7.4-imagick  libyaml-dev php7.4-gd php7.4-bcmath php-xml php7.4-xml php7.4-mbstring gnuplot
  ```
 
 Downgrade to GCC12 (from 14) so that Swoole will compile without issue:
