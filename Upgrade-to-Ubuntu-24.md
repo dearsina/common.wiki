@@ -53,9 +53,11 @@ Check if ImageMagick works fine:
 ```
 convert --version
 ```
-if ImageMagick is giving issues, make sure you're running the latest version of ImageMagick:
+if ImageMagick is giving issues, make sure you're running the latest version of ImageMagick by running the following command to force the system to use the new versions of ImageMagic:
 ```
-sudo mv /usr/local/bin/convert /usr/local/bin/convert-old
+for f in /usr/local/bin/*; do
+  [ -f "/usr/bin/$(basename "$f")" ] && sudo mv "$f" "$f-old"
+done
 hash -r
 ```
 Alternatively, update image package links:
