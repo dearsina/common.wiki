@@ -2,6 +2,10 @@
 ```
 sudo systemctl restart apache2
 ```
+### Find faults with Apache2 config
+```
+sudo apache2ctl configtest
+```
 ### Restart mySQL
 ```
 sudo service mysql restart
