@@ -6,6 +6,10 @@ sudo systemctl restart apache2
 ```
 sudo apache2ctl configtest
 ```
+or look in the logs to find lines related to Apache2
+```
+sudo journalctl -u apache2 -f
+```
 ### Restart mySQL
 ```
 sudo service mysql restart
