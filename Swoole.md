@@ -82,6 +82,10 @@ This will trigger a restart of the cronjob job and the server should bounce back
 ```
 sudo netstat -anp | grep ':8080' | grep -v 'ESTABLISHED -' | awk '{print $7}' | cut -d'/' -f1 | uniq | xargs -I {} sudo kill -9 {}
 ```
+A one-line way of killing:
+```
+sudo kill -9 $(sudo lsof -t -i:8080)
+```
 ## WebSockets on port 443
 Ensure the required Apache modules are enabled:
 ```
