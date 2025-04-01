@@ -28,6 +28,11 @@ sudo apt update
 sudo apt -y install composer libapache2-mod-php7.4 php7.4-mysql php-pear php7.4-dev php7.4-curl libcurl4-openssl-dev php7.4-zip php7.4-intl qpdf libmagickcore-6* php7.4-imagick  libyaml-dev php7.4-gd php7.4-bcmath php-xml php7.4-xml php7.4-mbstring gnuplot
  ```
 
+Check the php7.4 is being used as default
+```
+sudo update-alternatives --config php
+```
+
 Downgrade to GCC12 (from 14) so that Swoole will compile without issue:
 ```
 sudo apt remove gcc -y
