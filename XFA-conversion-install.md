@@ -17,7 +17,7 @@ sudo -u www-data -H bash
 export WINEPREFIX=/home/www-data/.wine32
 export WINEARCH=win32
 wineboot
-WINEPREFIX=~/.wine32 winetricks --unattended msxml6 vcrun2008
+HOME=/home/www-data/ WINEPREFIX=~/.wine32 winetricks --unattended msxml6 vcrun2008
 ```
 
 To test, again as www-data
