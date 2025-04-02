@@ -7,14 +7,19 @@ sudo dpkg --add-architecture i386
 sudo apt update
 sudo apt install wine32 -y
 ```
+
 Set up an environment for www-data
 ```
+sudo mkdir /home/www-data
+sudo chown www-data /home/www-data
+
 sudo -u www-data -H bash
 export WINEPREFIX=/home/www-data/.wine32
 export WINEARCH=win32
 wineboot
 WINEPREFIX=~/.wine32 winetricks --unattended msxml6 vcrun2008
 ```
+
 To test, again as www-data
 ```
-WINEPREFIX=/home/www-data/.wine32 wine32 /home/www-data/.wine32/drive_c/Program Files/Adobe/Reader 11.0/Reader/AcroRd32.exe
+WINEPREFIX=/home/www-data/.wine32 wine /home/www-data/.wine32/drive_c/Program Files/Adobe/Reader 11.0/Reader/AcroRd32.exe
