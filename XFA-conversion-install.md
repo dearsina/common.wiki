@@ -2,10 +2,12 @@ Run the following
 ```
 sudo apt update
 sudo apt upgrade
-sudo apt install wine winetricks winbind xvfb scrot xdotool imagemagick img2pdf x11-utils x11-xserver-utils libgd3:i386 -y
+sudo apt install wine winetricks winbind xvfb scrot xdotool imagemagick img2pdf x11-utils x11-xserver-utils -y
 sudo dpkg --add-architecture i386
 sudo apt update
-sudo apt install wine32 -y
+sudo apt install aptitude
+sudo aptitude install libgd3:i386
+sudo apt install wine32
 ```
 
 Set up an environment for www-data
