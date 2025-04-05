@@ -27,4 +27,4 @@ HOME=/home/www-data/ WINEPREFIX=~/.wine32 winetricks --unattended msxml6 vcrun20
 
 To test, again as www-data
 ```
-WINEPREFIX=/home/www-data/.wine32 wine /home/www-data/.wine32/drive_c/Program Files/Adobe/Reader 11.0/Reader/AcroRd32.exe
+sudo -u www-data WINEPREFIX=/home/www-data/.wine32 wine "/home/www-data/.wine32/drive_c/Program Files/Adobe/Reader 11.0/Reader/AcroRd32.exe" 2>&1 &
