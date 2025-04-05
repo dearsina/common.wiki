@@ -71,6 +71,10 @@ fallocate -l 500M /var/www/tmp/Buffer
 Deletes all files where the entire filename is a UUID.
 ```
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}.*' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/csv_output_[0-9]+' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/output_[0-9]+.[a-z]+' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/input_[0-9]+.[a-z]+' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/xfa_pdf_conversion_.*' -exec rm {} +
 ```
 ## Erase all binary logs
 ```
