@@ -2,18 +2,21 @@ Run the following
 ```
 sudo apt update
 sudo apt upgrade
-sudo apt install wine winetricks winbind xvfb scrot xdotool imagemagick img2pdf x11-utils x11-xserver-utils -y
+sudo apt install winbind xvfb scrot xdotool imagemagick img2pdf x11-utils x11-xserver-utils -y
 sudo dpkg --add-architecture i386
 sudo apt update
+sudo apt install gnuplot gnuplot-qt libgd3 libgphoto2-6t64 libwine php7.4-gd
 sudo apt install aptitude
 sudo aptitude install libgd3:i386
-sudo apt install wine32
+sudo apt install wine winetricks wine32
 ```
 
 Set up an environment for www-data
 ```
 sudo mkdir /home/www-data
 sudo chown www-data /home/www-data
+echo "www-data ALL=(ALL) NOPASSWD: /bin/kill" | sudo tee /etc/sudoers.d/www-data
+sudo chmod 440 /etc/sudoers.d/www-data
 
 sudo -u www-data -H bash
 export WINEPREFIX=/home/www-data/.wine32
