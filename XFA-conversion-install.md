@@ -28,3 +28,14 @@ HOME=/home/www-data/ WINEPREFIX=~/.wine32 winetricks --unattended msxml6 vcrun20
 To test, again as www-data
 ```
 sudo -u www-data WINEPREFIX=/home/www-data/.wine32 wine "/home/www-data/.wine32/drive_c/Program Files/Adobe/Reader 11.0/Reader/AcroRd32.exe" 2>&1 &
+```
+If Acrobat gets stuck, run the following commands to "reboot" wine:
+```
+sudo pkill -9 AcroRd32.exe
+sudo pkill -9 wineserver
+sudo pkill -9 wine
+sudo pkill -9 Xvfb
+sudo rm -f /tmp/.X*-lock
+rm -rf /home/www-data/.wine32/drive_c/windows/temp/*
+rm -f /home/www-data/.wine32/*.lock
+```
