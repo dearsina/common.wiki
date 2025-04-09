@@ -33,7 +33,7 @@ sudo journalctl --disk-usage
 If too much, shrink journal by following these instructions: [https://unix.stackexchange.com/a/130802](https://unix.stackexchange.com/a/130802) or run the following command:
 
 ```
-sudo journalctl --vacuum-size=64MB
+sudo journalctl --vacuum-size=64M
 ```
 
 ### Restart so syslog files are properly removed
