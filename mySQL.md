@@ -56,8 +56,8 @@ sudo apt install mysql-server -y
 ## Create additional databases, give `app` user access
 ```
 sudo mysql -u root -p
-create database `[ENTER DB NAME HERE]`;
-grant all privileges on `[ENTER DB NAME HERE]`.* to 'app'@'localhost';
+create database `DB_NAME`;
+grant all privileges on `DB_NAME`.* to 'app'@'localhost';
 grant FILE on *.* to 'app'@'localhost';
 flush privileges;
 exit;
