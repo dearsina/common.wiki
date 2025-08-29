@@ -86,6 +86,11 @@ A one-line way of killing:
 ```
 sudo kill -9 $(sudo lsof -t -i:8080)
 ```
+Checking how many connections the server has running:
+```
+sudo ss -tnp '( sport = :8080 or dport = :8080 )' | grep apache2 | wc -l
+```
+
 ## WebSockets on port 443
 Ensure the required Apache modules are enabled:
 ```
