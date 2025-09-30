@@ -20,3 +20,7 @@ sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/output_[0-9
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/input_[0-9]+.[a-z]+' -exec rm {} +
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/xfa_pdf_conversion_.*' -exec rm {} +
 ```
+Number of users currently logged in
+```
+ sudo netstat -an | grep :443 | grep ESTABLISHED | wc -l
+```
