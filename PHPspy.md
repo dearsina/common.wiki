@@ -1,6 +1,6 @@
-To use PHPspy, add the following line in the code somewhere to get the PID.
+To use PHPspy, run the following command
 ```
-$this->log->info("sudo /var/www/tmp/phpspy -p " . getmypid()." -buffer=4000000", true);
+cd /var/www/tmp/phpspy && sudo ./phpspy -p PID
 ```
 
 Alternatively, listen to everything:
