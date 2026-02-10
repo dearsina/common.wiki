@@ -42,3 +42,13 @@ free -h
 ```
 sudo lsof -u www-data | awk '/soffice.b/ {print $2}' | uniq | sudo xargs -r kill
 ```
+### Duplicate small files across servers, like the vendor folder
+```
+cd /var/www
+sudo tar -czf vendor.tar.gz vendor
+```
+on the recipient server
+```
+cd /var/www
+tar -xzf vendor.tar.gz
+```
