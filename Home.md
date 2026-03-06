@@ -19,6 +19,10 @@ sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/csv_output_
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/output_[0-9]+.[a-z]+' -exec rm {} +
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/input_[0-9]+.[a-z]+' -exec rm {} +
 sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/xfa_pdf_conversion_.*' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/.*?Letter.*' -exec rm {} +
+sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]+$' -exec rm {} +
+
+
 ```
 Number of users currently logged in
 ```
