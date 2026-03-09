@@ -30,6 +30,5 @@ Watch the number of users currently logged in
 ```
 Static value
 ```
-```
  sudo netstat -an | grep :443 | grep ESTABLISHED | wc -l
 ```
