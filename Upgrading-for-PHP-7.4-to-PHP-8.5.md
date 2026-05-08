@@ -135,8 +135,11 @@ pm.min_spare_servers = 20
 pm.max_spare_servers = 60
 pm.max_requests = 1000
 ```
-## Reset apache2
-`sudo systemctl reload apache2`
+## Restart everything
+```
+sudo systemctl restart apache2
+sudo systemctl restart php8.5-fpm
+```
 
 Ensure that all the files have been updated. Start by manually updating the main project
 
