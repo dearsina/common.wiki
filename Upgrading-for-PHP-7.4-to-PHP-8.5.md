@@ -11,6 +11,7 @@ sudo apt install -y php8.5 php8.5-bcmath php8.5-cli php8.5-common php8.5-curl ph
  
 ## Disable old modules for Apache
 ```
+sudo a2dismod php7.4
 sudo a2dismod mpm_prefork
 sudo a2dismod mpm_worker
 ```
