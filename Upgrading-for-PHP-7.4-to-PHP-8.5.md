@@ -21,6 +21,23 @@ sudo a2enmod mpm_event proxy_fcgi setenvif
 sudo a2enconf php8.5-fpm
 ```
 
+## Update mpm event
+Open the following file
+```
+/etc/apache2/mods-available/mpm_event.conf
+```
+
+Update the following settings to reflect this:
+```
+    StartServers             4
+    MinSpareThreads         75
+    MaxSpareThreads        250
+    ThreadLimit             64
+    ThreadsPerChild         64
+    ServerLimit             64
+    MaxRequestWorkers     4096
+    MaxConnectionsPerChild   0
+```
 ## php.ini updates
 #### Updates to Apache2
 These fields were previously customised:
