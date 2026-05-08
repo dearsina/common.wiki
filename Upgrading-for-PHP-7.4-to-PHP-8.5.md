@@ -30,14 +30,14 @@ Open the following file
 
 Update the following settings to reflect this:
 ```
-    StartServers             4
-    MinSpareThreads         75
-    MaxSpareThreads        250
-    ThreadLimit             64
-    ThreadsPerChild         64
-    ServerLimit             64
-    MaxRequestWorkers     4096
-    MaxConnectionsPerChild   0
+StartServers             4
+MinSpareThreads         75
+MaxSpareThreads        250
+ThreadLimit             64
+ThreadsPerChild         64
+ServerLimit             64
+MaxRequestWorkers     4096
+MaxConnectionsPerChild   0
 ```
 ## php.ini updates
 #### Updates to Apache2
