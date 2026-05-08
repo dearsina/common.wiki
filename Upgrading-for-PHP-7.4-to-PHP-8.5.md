@@ -40,7 +40,7 @@ MaxRequestWorkers     4096
 MaxConnectionsPerChild   0
 ```
 ## php.ini updates
-#### Updates to Apache2
+#### Updates to /etc/php/8.5/apache2/php.ini
 These fields were previously customised:
 ```
 ; Default has no functions disabled
@@ -78,7 +78,7 @@ extension=propro
 extension=http.so
 ```
 
-#### Updates to CLI
+#### Updates to CLI, /etc/php/8.5/cli/php.ini
 These are the custom values for CLI
 ```
 ; Defualt is -1 (Effective disable) memory_limit is set to 1G in settings.php
@@ -115,7 +115,7 @@ extension=raphf
 extension=propro
 extension=http.so
 ```
-#### Updates to FPM
+#### Updates to FPM; /etc/php/8.5/fpm/php.ini
 For the FPM .ini copy the changes that were made to the Apache2 .ini file
 
 Include the following changes as well:
