@@ -7,9 +7,17 @@
 # Install the PHP 8.5 and all its extensions
 `sudo apt install -y php8.5 php8.5-bcmath php8.5-cli php8.5-common php8.5-curl php8.5-dev php8.5-fpm php8.5-gd php8.5-imagick php8.5-intl php8.5-mbstring php8.5-mysql php8.5-readline php8.5-xdebug php8.5-xml php8.5-zip php8.5-swoole php8.5-yaml libapache2-mod-php8.5 php8.5-http`
  
+## Disable old modules for Apache
+```
+sudo a2dismod mpm_prefork
+sudo a2dismod mpm_worker
+```
+
 ## Enable relevant extensions
-`sudo a2enmod proxy_fcgi setenvif`
-`sudo a2enconf php8.5-fpm`
+```
+sudo a2enmod mpm_event proxy_fcgi setenvif 
+sudo a2enconf php8.5-fpm
+```
 
 ## php.ini updates
 #### Updates to Apache2
@@ -88,7 +96,26 @@ extension=propro
 extension=http.so
 ```
 #### Updates to FPM
-For FPM copy the changes that were made to the Apache2 .ini file
+For the FPM .ini copy the changes that were made to the Apache2 .ini file
+
+Include the following changes as well:
+```
+request_terminate_timeout = 120s
+pm.status_path = /fpm-status
+```
+
+Update the FPM config
+edit the file at `/etc/php/8.5/fpm/pool.d/www.conf`
+
+Update/add the following: 
+```
+pm = dynamic
+pm.max_children = 200
+pm.start_servers = 20
+pm.min_spare_servers = 20
+pm.max_spare_servers = 60
+pm.max_requests = 1000
+```
 ## Reset apache2
 `sudo systemctl reload apache2`
 
