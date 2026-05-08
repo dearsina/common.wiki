@@ -5,7 +5,9 @@
 3. Update the certificates
 4. Update Linode domain registration details to the new IP address
 # Install the PHP 8.5 and all its extensions
-`sudo apt install -y php8.5 php8.5-bcmath php8.5-cli php8.5-common php8.5-curl php8.5-dev php8.5-fpm php8.5-gd php8.5-imagick php8.5-intl php8.5-mbstring php8.5-mysql php8.5-readline php8.5-xdebug php8.5-xml php8.5-zip php8.5-swoole php8.5-yaml libapache2-mod-php8.5 php8.5-http`
+```
+sudo apt install -y php8.5 php8.5-bcmath php8.5-cli php8.5-common php8.5-curl php8.5-dev php8.5-fpm php8.5-gd php8.5-imagick php8.5-intl php8.5-mbstring php8.5-mysql php8.5-readline php8.5-xdebug php8.5-xml php8.5-zip php8.5-swoole php8.5-yaml libapache2-mod-php8.5 php8.5-http
+```
  
 ## Disable old modules for Apache
 ```
