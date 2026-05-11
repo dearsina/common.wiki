@@ -4,9 +4,10 @@ Restart mySQL
 ```
 sudo service mysql restart
 ```
-Restart Apache2
+Restart Apache2 + FPM
 ```
 sudo systemctl restart apache2
+sudo systemctl restart php8.5-fpm
 ```
 Restart WebSockets
 ```
