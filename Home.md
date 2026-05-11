@@ -33,3 +33,17 @@ Static value
 ```
  sudo netstat -an | grep :443 | grep ESTABLISHED | wc -l
 ```
+Toggle Xdebug *off*
+```
+sudo phpdismod xdebug
+sudo systemctl restart php8.5-fpm
+```
+Toggle Xdebug *on*
+```
+sudo phpenmod xdebug
+sudo systemctl restart php8.5-fpm
+```
+Check if it's enabled
+```
+php -m | grep xdebug
+```
