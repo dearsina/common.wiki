@@ -27,7 +27,7 @@ sudo find . -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]+$' -e
 ```
 Watch the number of users currently logged in
 ```
- watch -n 2 "curl -sk -H 'Host: kycdd.co.za' https://127.0.0.1/server-status?auto | egrep 'BusyWorkers|IdleWorkers|ReqPerSec|DurationPerReq'"
+watch -n 2 "curl -sk -H 'Host: kycdd.co.za' https://127.0.0.1/server-status?auto | egrep 'BusyWorkers|IdleWorkers|ReqPerSec|DurationPerReq'"
 ```
 Static value
 ```
