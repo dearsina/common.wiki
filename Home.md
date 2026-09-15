@@ -47,3 +47,7 @@ Check if it's enabled
 ```
 php -m | grep xdebug
 ```
+Listen to the queue
+```
+watch -n 1 'ss -xln | grep -F /run/php/php8.5-fpm.sock'
+```
