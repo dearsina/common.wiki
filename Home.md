@@ -51,3 +51,16 @@ Listen to the queue
 ```
 watch -n 1 'ss -xln | grep -F /run/php/php8.5-fpm.sock'
 ```
+See locks
+```
+sudo lslocks -u -o PID,COMMAND,TYPE,MODE,BLOCKER,PATH |
+  grep -E '(^ *PID|php)'
+```
+See slow log
+```
+sudo tail -n 120 /var/www/tmp/php8.5-fpm-www-slow.log
+```
+See error log
+```
+sudo tail -n120 -f /var/www/tmp/php8.5-fpm-app-error.log
+```
