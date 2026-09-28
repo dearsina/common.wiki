@@ -11,7 +11,13 @@ sudo systemctl restart php8.5-fpm
 ```
 Restart WebSockets
 ```
+# Brutal
 sudo kill -9 $(sudo lsof -t -i:8080)
+
+# Gentler
+pid=$(sudo cat /var/run/swoole-ws.pid)
+sudo ps -fp "$pid"
+sudo kill -TERM "$pid"
 ```
 Delete temporary files
 ```
